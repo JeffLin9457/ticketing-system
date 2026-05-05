@@ -24,6 +24,7 @@
 		<module>ticketing-payment</module>
 		<module>ticketing-ticket</module>
 		<module>ticketing-notify</module>
+		<module>ticketing-user</module>
 	</modules>
 
 	<properties>
