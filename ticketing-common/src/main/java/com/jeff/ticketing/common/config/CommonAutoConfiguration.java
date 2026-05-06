@@ -1,7 +1,6 @@
 package com.jeff.ticketing.common.config;
 
 import com.jeff.ticketing.common.exception.GlobalExceptionHandler;
-import com.jeff.ticketing.common.filter.TraceFeignInterceptor;
 import com.jeff.ticketing.common.filter.TraceFilter;
 import com.jeff.ticketing.common.filter.TraceMdcTaskDecorator;
 import com.jeff.ticketing.common.filter.TraceRestTemplateInterceptor;
@@ -14,7 +13,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.core.Ordered;
 
 @Configuration
-@Import({GlobalExceptionHandler.class, MybatisPlusConfig.class, AutoFillMetaObjectHandler.class})
+@Import({GlobalExceptionHandler.class, MybatisPlusConfig.class, RedisConfig.class, AutoFillMetaObjectHandler.class})
 public class CommonAutoConfiguration {
 
     @Bean
@@ -32,13 +31,17 @@ public class CommonAutoConfiguration {
     }
 
     @Bean
-    @ConditionalOnClass(name = "feign.RequestInterceptor")
-    public TraceFeignInterceptor traceFeignInterceptor() {
-        return new TraceFeignInterceptor();
-    }
-
-    @Bean
     public TraceMdcTaskDecorator traceMdcTaskDecorator() {
         return new TraceMdcTaskDecorator();
+    }
+
+    @Configuration
+    @ConditionalOnClass(name = "feign.RequestInterceptor")
+    static class FeignTraceConfiguration {
+
+        @Bean
+        public com.jeff.ticketing.common.filter.TraceFeignInterceptor traceFeignInterceptor() {
+            return new com.jeff.ticketing.common.filter.TraceFeignInterceptor();
+        }
     }
 }
