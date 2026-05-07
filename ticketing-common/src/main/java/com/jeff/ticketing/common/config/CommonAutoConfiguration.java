@@ -4,6 +4,7 @@ import com.jeff.ticketing.common.exception.GlobalExceptionHandler;
 import com.jeff.ticketing.common.filter.TraceFilter;
 import com.jeff.ticketing.common.filter.TraceMdcTaskDecorator;
 import com.jeff.ticketing.common.filter.TraceRestTemplateInterceptor;
+import com.jeff.ticketing.common.filter.UserContextFilter;
 import com.jeff.ticketing.common.handler.AutoFillMetaObjectHandler;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -22,6 +23,15 @@ public class CommonAutoConfiguration {
         registration.setFilter(new TraceFilter());
         registration.addUrlPatterns("/*");
         registration.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        return registration;
+    }
+
+    @Bean
+    public FilterRegistrationBean<UserContextFilter> userContextFilter() {
+        FilterRegistrationBean<UserContextFilter> registration = new FilterRegistrationBean<>();
+        registration.setFilter(new UserContextFilter());
+        registration.addUrlPatterns("/web/*");
+        registration.setOrder(Ordered.HIGHEST_PRECEDENCE + 1);
         return registration;
     }
 

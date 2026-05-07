@@ -9,6 +9,9 @@ spring:
     username: root
     password: MySQLR00t@2026
     driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: never
   data:
     redis:
       cluster:
@@ -32,6 +35,10 @@ mybatis-plus:
       logic-delete-field: deleted
       logic-delete-value: 1
       logic-not-delete-value: 0
+
+jwt:
+  secret: dGlja2V0aW5nLXN5c3RlbS1zZWNyZXQta2V5LWZvci1qd3Q=
+  expiration: 86400000
 
 logging:
   pattern:
