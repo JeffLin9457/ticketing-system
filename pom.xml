@@ -25,6 +25,7 @@
 		<module>ticketing-ticket</module>
 		<module>ticketing-notify</module>
 		<module>ticketing-user</module>
+		<module>ticketing-gateway</module>
 	</modules>
 
 	<properties>
@@ -32,6 +33,7 @@
 		<spring-cloud.version>2025.0.0</spring-cloud.version>
 		<mybatis-plus.version>3.5.12</mybatis-plus.version>
 		<lombok.version>1.18.38</lombok.version>
+		<jjwt.version>0.12.6</jjwt.version>
 	</properties>
 
 	<dependencyManagement>
@@ -50,6 +52,23 @@
 				<groupId>com.baomidou</groupId>
 				<artifactId>mybatis-plus-spring-boot3-starter</artifactId>
 				<version>${mybatis-plus.version}</version>
+			</dependency>
+
+			<!-- JJWT -->
+			<dependency>
+				<groupId>io.jsonwebtoken</groupId>
+				<artifactId>jjwt-api</artifactId>
+				<version>${jjwt.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.jsonwebtoken</groupId>
+				<artifactId>jjwt-impl</artifactId>
+				<version>${jjwt.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.jsonwebtoken</groupId>
+				<artifactId>jjwt-jackson</artifactId>
+				<version>${jjwt.version}</version>
 			</dependency>
 
 			<!-- Internal modules -->

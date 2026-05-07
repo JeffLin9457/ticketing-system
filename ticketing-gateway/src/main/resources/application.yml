@@ -1,0 +1,85 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ticketing-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: ticketing-user
+          uri: http://localhost:8087
+          predicates:
+            - Path=/user/**
+          filters:
+            - StripPrefix=1
+
+        - id: ticketing-event
+          uri: http://localhost:8081
+          predicates:
+            - Path=/event/**
+          filters:
+            - StripPrefix=1
+
+        - id: ticketing-inventory
+          uri: http://localhost:8082
+          predicates:
+            - Path=/inventory/**
+          filters:
+            - StripPrefix=1
+
+        - id: ticketing-order
+          uri: http://localhost:8083
+          predicates:
+            - Path=/order/**
+          filters:
+            - StripPrefix=1
+
+        - id: ticketing-payment
+          uri: http://localhost:8084
+          predicates:
+            - Path=/payment/**
+          filters:
+            - StripPrefix=1
+
+        - id: ticketing-ticket
+          uri: http://localhost:8085
+          predicates:
+            - Path=/ticket/**
+          filters:
+            - StripPrefix=1
+
+        - id: ticketing-notify
+          uri: http://localhost:8086
+          predicates:
+            - Path=/notify/**
+          filters:
+            - StripPrefix=1
+
+  data:
+    redis:
+      cluster:
+        nodes:
+          - 192.168.1.220:6379
+          - 192.168.1.221:6379
+          - 192.168.1.222:6379
+        max-redirects: 3
+      password: Redis@Clust3r2026
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+jwt:
+  secret: dGlja2V0aW5nLXN5c3RlbS1zZWNyZXQta2V5LWZvci1qd3Q=
+
+auth:
+  white-list:
+    - /user/api/user/login
+    - /user/api/user/register
+    - /user/api/user/**
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

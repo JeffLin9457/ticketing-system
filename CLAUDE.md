@@ -60,7 +60,7 @@ STATUS: PROPOSED | RESOLVED | NEEDS-DISCUSSION
 ### P4 驗收（依序全通過才算完成）
 1. **Build**：`mvn clean install` 無 error、無 test failure
 2. **啟動**：服務啟動成功，log 無 exception
-3. **Postman**：將本次新增/修改的 API 透過 Postman MCP 寫入 Postman讓用戶後續方便自測
+3. **Postman**：將本次新增/修改的 API 透過 Postman MCP 寫入 Postman讓用戶後續方便自測統一以gateway作為流量入口
    - Collection 以 微服務 命名，Folder 以 Controller 名稱（去除 Controller 後綴）區分
    - Base URL 從 `server.servlet.context-path` 取得
    - API 涵蓋正常情境即可
