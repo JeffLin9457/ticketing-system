@@ -2,6 +2,7 @@ package com.jeff.ticketing.user.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.jeff.ticketing.common.entity.BaseEntity;
+import com.jeff.ticketing.user.enums.UserStatus;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -20,5 +21,5 @@ public class User extends BaseEntity {
 
     private String phone;
 
-    private Integer status;
+    private UserStatus status;
 }

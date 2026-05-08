@@ -79,6 +79,7 @@ auth:
     - /user/api/user/login
     - /user/api/user/register
     - /user/api/user/**
+    - /event/api/event/**
 
 logging:
   pattern:

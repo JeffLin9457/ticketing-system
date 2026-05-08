@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.jeff.ticketing.common.exception.BusinessException;
 import com.jeff.ticketing.user.dto.*;
 import com.jeff.ticketing.user.entity.User;
+import com.jeff.ticketing.user.enums.UserStatus;
 import com.jeff.ticketing.user.mapper.UserMapper;
 import com.jeff.ticketing.user.service.UserService;
 import com.jeff.ticketing.user.util.JwtUtil;
@@ -52,7 +53,7 @@ public class UserServiceImpl implements UserService {
         user.setNickname(request.getNickname());
         user.setEmail(request.getEmail());
         user.setPhone(request.getPhone());
-        user.setStatus(1);
+        user.setStatus(UserStatus.ACTIVE);
         userMapper.insert(user);
     }
 
@@ -64,7 +65,7 @@ public class UserServiceImpl implements UserService {
         if (user == null || !PASSWORD_ENCODER.matches(request.getPassword(), user.getPassword())) {
             throw new BusinessException("用戶名或密碼錯誤");
         }
-        if (user.getStatus() != 1) {
+        if (user.getStatus() != UserStatus.ACTIVE) {
             throw new BusinessException("帳號已被停用");
         }
 
